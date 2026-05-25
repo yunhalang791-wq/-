@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>방구석 천재 작가</title>
+    <style>
+        body {
+            background-color: #f7f4eb;
+            font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #3d3220;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #8a7b68;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .manuscript-paper {
+            background-color: #ffffff;
+            border: 3px double #c8a261;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        #writer-input {
+            width: 100%;
+            height: 120px;
+            border: none;
+            resize: none;
+            font-size: 18px;
+            line-height: 2;
+            outline: none;
+            background-image: linear-gradient(#f3ebdc 1px, transparent 1px);
+            background-size: 100% 36px;
+            box-sizing: border-box;
+            color: #2c2519;
+        }
+
+        .submit-btn {
+            background-color: #3d3220;
+            color: #f7f4eb;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+            background-color: #251e13;
+        }
+
+        .comment-zone {
+            margin-top: 30px;
+            max-height: 400px;
+            overflow-y: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .comment-card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+            aniamation: slideup 0.3s ease-out forwards;
+        }
+
+        strong {
+            color: #ff4757; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>방구석 천재 작가</h1>
+        <p class="subtitle"> 작가님의 천재적인 글을 작성해주시고 Enter를 눌러주세요. </p>
+
+        <div class="manuscript-paper">
+            <textarea id="writer-input" placeholder="여기에 입력해주세요"></textarea>
+        </div>
+
+        <button id="submit-btn" class="submit-btn">작품 발행하기</button>
+
+        <div id="comment-zone" class="comment-zone"> 
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('writer-input');
+        const submitBtn = document.getElementById('submit-btn');
+        const commentZone = document.getElementById('comment-zone');
+
+        const templates = [
+            (text) => `[Best] <strong>"${text}"</strong>... 와, 방금 이 부분 읽고 온몸에 소름 돋음;;;`,
+            (text) => `진짜 필력 미쳤다... <strong>"${text}"</strong> 문장 하나하나가 소장하고 싶을 정도*_*`,
+            (text) => `방금 <strong>"${text}"</strong> 읽고 오열하다가 눈물로 한강 매워서 홍수 경보 발령됨ㅠㅠㅜ`,
+            (text) => `국어 교과서 만드는 분들 뭐함? 당장 <strong>"${text}"</strong> 이 분 데려가서 교과서에 실어야 하는 거 아님?`,
+            (text) => `단순한 글자가 아닙니다. <strong>"${text}"</strong> 안에는 한 편의 거대한 대서사시가 담겨 있어요.`,
+            (text) => `웅장해진다... <strong>"${text}"</strong> 읽는 순간 뇌가 짜릿해지면서 스트레스가 싹 날아감!!`,
+            (text) => `작가님 천재 아님? 어떻게 <strong>"${text}"</strong> 이 생각을 하지? 밤새 정주행 갑니다.`,
+            (text) => `윗분 말 공감합니다. <strong>"${text}"</strong> 이 부분은 진짜 인류 역사에 남을 명대사다.`,
+            (text) => `이거 읽고 나서 <strong>"${text}"</strong> 생각하니까 갑자기 인생의 의미가 뭔지 깨달음...`,
+            (text) => `작가님 글은 항상 대박인데, <strong>"${text}"</strong> 이 부분은 진짜 역대급인 듯!`,
+            (text) => `알림: 천재가 나타났습니다. <strong>"${text}"</strong> 제 통장을 바칩니다...`,
+        ];
+
+        function publishComment() {
+            const text = input.value.trim();
+            if (text === "") return;
+
+            const shuffledTemplates = [...templates].sort(() => 0.5 - Math.random());
+            const commentCount = Math.floor(Math.random() * 3) + 1; 
+
+            for (let i = 0; i < commentCount; i++) {
+               setTimeout(() => {
+                    const commentHTML = shuffledTemplates[i](text);
+
+                    const newComment = document.createElement('div');
+                    newComment.className = 'comment-card';
+                    newComment.innerHTML = commentHTML;
+
+                    commentZone.insertBefore(newComment, commentZone.firstChild);
+                }, i * 200);
+            }
+
+            input.value = "";
+        }
+
+        submitBtn.addEventListener('click', publishComment);
+
+        input.addEventListener('keydown', function(e) {
+            if (e.isComposing) return;
+
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                publishComment();
+            }
+        });
+    </script>
+</body>
+</html>
